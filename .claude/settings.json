@@ -1,0 +1,28 @@
+{
+  "projectName": "geonl-assistant",
+  "description": "Natural Language GIS Query Assistant",
+  "version": "0.1.0",
+  "agents": {
+    "directory": "./agents",
+    "enabled": true
+  },
+  "skills": {
+    "directory": "./skills",
+    "enabled": true
+  },
+  "prompts": {
+    "directory": "./prompts"
+  },
+  "defaultModel": "sonnet",
+  "codeStyle": {
+    "python": {
+      "formatter": "black",
+      "linter": "ruff",
+      "importSorter": "isort"
+    },
+    "typescript": {
+      "formatter": "prettier",
+      "linter": "eslint"
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "DZ001",
+        "zone_name": "Downtown Core",
+        "delivery_fee": 5.99,
+        "min_order": 15.00,
+        "avg_delivery_time_mins": 25,
+        "active": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-74.015, 40.700],
+          [-74.015, 40.720],
+          [-73.995, 40.720],
+          [-73.995, 40.700],
+          [-74.015, 40.700]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "DZ002",
+        "zone_name": "Midtown East",
+        "delivery_fee": 6.99,
+        "min_order": 20.00,
+        "avg_delivery_time_mins": 30,
+        "active": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-73.980, 40.745],
+          [-73.980, 40.760],
+          [-73.965, 40.760],
+          [-73.965, 40.745],
+          [-73.980, 40.745]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "DZ003",
+        "zone_name": "Midtown West",
+        "delivery_fee": 6.99,
+        "min_order": 20.00,
+        "avg_delivery_time_mins": 35,
+        "active": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-74.000, 40.745],
+          [-74.000, 40.760],
+          [-73.985, 40.760],
+          [-73.985, 40.745],
+          [-74.000, 40.745]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "DZ004",
+        "zone_name": "Upper East Side",
+        "delivery_fee": 7.99,
+        "min_order": 25.00,
+        "avg_delivery_time_mins": 40,
+        "active": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-73.970, 40.765],
+          [-73.970, 40.785],
+          [-73.950, 40.785],
+          [-73.950, 40.765],
+          [-73.970, 40.765]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "DZ005",
+        "zone_name": "Brooklyn Heights",
+        "delivery_fee": 8.99,
+        "min_order": 25.00,
+        "avg_delivery_time_mins": 45,
+        "active": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-74.000, 40.690],
+          [-74.000, 40.705],
+          [-73.985, 40.705],
+          [-73.985, 40.690],
+          [-74.000, 40.690]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "DZ006",
+        "zone_name": "Williamsburg",
+        "delivery_fee": 9.99,
+        "min_order": 30.00,
+        "avg_delivery_time_mins": 50,
+        "active": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-73.970, 40.705],
+          [-73.970, 40.725],
+          [-73.940, 40.725],
+          [-73.940, 40.705],
+          [-73.970, 40.705]
+        ]]
+      }
+    }
+  ]
+}

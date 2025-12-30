@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>NYC Landmarks</name>
+    <description>Famous landmarks in New York City</description>
+
+    <Placemark>
+      <name>Statue of Liberty</name>
+      <description>Famous landmark on Liberty Island</description>
+      <ExtendedData>
+        <Data name="category"><value>Monument</value></Data>
+        <Data name="year_built"><value>1886</value></Data>
+        <Data name="visitors_annual"><value>4000000</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-74.0445,40.6892,0</coordinates>
+      </Point>
+    </Placemark>
+
+    <Placemark>
+      <name>Empire State Building</name>
+      <description>Iconic Art Deco skyscraper</description>
+      <ExtendedData>
+        <Data name="category"><value>Building</value></Data>
+        <Data name="year_built"><value>1931</value></Data>
+        <Data name="visitors_annual"><value>4000000</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-73.9857,40.7484,0</coordinates>
+      </Point>
+    </Placemark>
+
+    <Placemark>
+      <name>Brooklyn Bridge</name>
+      <description>Historic suspension bridge</description>
+      <ExtendedData>
+        <Data name="category"><value>Bridge</value></Data>
+        <Data name="year_built"><value>1883</value></Data>
+        <Data name="visitors_annual"><value>10000000</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-73.9969,40.7061,0</coordinates>
+      </Point>
+    </Placemark>
+
+    <Placemark>
+      <name>Times Square</name>
+      <description>Major commercial intersection and tourist destination</description>
+      <ExtendedData>
+        <Data name="category"><value>Plaza</value></Data>
+        <Data name="year_built"><value>1904</value></Data>
+        <Data name="visitors_annual"><value>50000000</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-73.9855,40.7580,0</coordinates>
+      </Point>
+    </Placemark>
+
+    <Placemark>
+      <name>Grand Central Terminal</name>
+      <description>Historic train station</description>
+      <ExtendedData>
+        <Data name="category"><value>Transportation</value></Data>
+        <Data name="year_built"><value>1913</value></Data>
+        <Data name="visitors_annual"><value>21000000</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-73.9772,40.7527,0</coordinates>
+      </Point>
+    </Placemark>
+
+    <Placemark>
+      <name>One World Trade Center</name>
+      <description>Tallest building in the Western Hemisphere</description>
+      <ExtendedData>
+        <Data name="category"><value>Building</value></Data>
+        <Data name="year_built"><value>2014</value></Data>
+        <Data name="visitors_annual"><value>3000000</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-74.0134,40.7127,0</coordinates>
+      </Point>
+    </Placemark>
+
+    <Placemark>
+      <name>Rockefeller Center</name>
+      <description>Large complex of commercial buildings</description>
+      <ExtendedData>
+        <Data name="category"><value>Complex</value></Data>
+        <Data name="year_built"><value>1939</value></Data>
+        <Data name="visitors_annual"><value>8000000</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-73.9787,40.7587,0</coordinates>
+      </Point>
+    </Placemark>
+
+    <Placemark>
+      <name>Metropolitan Museum of Art</name>
+      <description>One of the world's largest art museums</description>
+      <ExtendedData>
+        <Data name="category"><value>Museum</value></Data>
+        <Data name="year_built"><value>1880</value></Data>
+        <Data name="visitors_annual"><value>7000000</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-73.9632,40.7794,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: #f5f5f5;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f3460 0%, #16537e 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Highlights */
+        .highlights {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: -2rem auto 2rem;
+            padding: 0 1rem;
+        }
+
+        .highlight-card {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .highlight-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f3460;
+        }
+
+        .highlight-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Section */
+        .section {
+            background: white;
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            max-width: 1200px;
+        }
+
+        .section h2 {
+            color: #0f3460;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        /* Map */
+        .map-section {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .map-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .map-container {
+            height: 500px;
+            width: 100%;
+        }
+
+        .map-description {
+            padding: 1rem 2rem;
+            background: #f8f9fa;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Findings Grid */
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .finding-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #16537e;
+        }
+
+        .finding-card h3 {
+            color: #0f3460;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .finding-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .finding-icon {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            background: #0f3460;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            margin-bottom: 0.75rem;
+            font-size: 16px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .footer a {
+            color: #64b5f6;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .highlights {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .highlight-card {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .map-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        {% if content.hero %}
+        <h1>{{ content.hero.title }}</h1>
+        <p>{{ content.hero.subtitle }}</p>
+        {% else %}
+        <h1>{{ title }}</h1>
+        <p>Spatial Analysis Report</p>
+        {% endif %}
+    </div>
+
+    <!-- Key Highlights -->
+    <div class="container">
+        <div class="highlights">
+            <div class="highlight-card">
+                <div class="highlight-value">{{ feature_count | format_number }}</div>
+                <div class="highlight-label">Features Analyzed</div>
+            </div>
+            {% if content.summary and content.summary.highlights %}
+                {% for highlight in content.summary.highlights %}
+                <div class="highlight-card">
+                    <div class="highlight-value">{{ highlight.value }}</div>
+                    <div class="highlight-label">{{ highlight.label }}</div>
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="section">
+        <h2>Summary</h2>
+        {% if content.summary and content.summary.content %}
+        <p>{{ content.summary.content }}</p>
+        {% elif content.summary is string %}
+        <p>{{ content.summary }}</p>
+        {% else %}
+        <p>Analysis of {{ feature_count }} geographic features.</p>
+        {% endif %}
+    </div>
+
+    <!-- Map Section -->
+    {% if has_map %}
+    <div class="section map-section">
+        <div class="map-header">
+            <h2>Geographic Distribution</h2>
+        </div>
+        <div id="map" class="map-container"></div>
+        <div class="map-description">
+            {% if content.map_description %}
+            {{ content.map_description }}
+            {% else %}
+            The map shows the geographic distribution of analyzed features. Click on features for details.
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Findings Section -->
+    {% if content.findings %}
+    <div class="section">
+        <h2>Key Findings</h2>
+        <div class="findings-grid">
+            {% for finding in content.findings %}
+            <div class="finding-card">
+                <div class="finding-icon">
+                    {% if finding.icon == 'map' %}📍
+                    {% elif finding.icon == 'trend' %}📈
+                    {% elif finding.icon == 'alert' %}⚠️
+                    {% else %}📊{% endif %}
+                </div>
+                <h3>{{ finding.title }}</h3>
+                <p>{{ finding.content }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Methodology Section -->
+    {% if content.methodology %}
+    <div class="section">
+        <h2>Methodology</h2>
+        <p>{{ content.methodology }}</p>
+        {% if content.data_source %}
+        <p><strong>Data Source:</strong> {{ content.data_source }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Footer -->
+    <div class="footer">
+        {% if content.footer %}
+        <p>{{ content.footer.generated_date }}</p>
+        <p>{{ content.footer.disclaimer }}</p>
+        {% else %}
+        <p>Generated by <a href="https://geonl.com">GeoNL Assistant</a> on {{ generated_at }}</p>
+        <p>Data accuracy depends on source quality.</p>
+        {% endif %}
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        {% if has_map %}
+        // Initialize map
+        var map = L.map('map').setView([40.7128, -74.0060], 10);
+
+        // Add tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        // Add GeoJSON data
+        var geojson = {{ geojson_str | safe }};
+        if (geojson && geojson.features && geojson.features.length > 0) {
+            var geoLayer = L.geoJSON(geojson, {
+                style: function(feature) {
+                    return {
+                        color: '#16537e',
+                        weight: 2,
+                        fillColor: '#16537e',
+                        fillOpacity: 0.3
+                    };
+                },
+                pointToLayer: function(feature, latlng) {
+                    return L.circleMarker(latlng, {
+                        radius: 8,
+                        fillColor: '#16537e',
+                        color: '#0f3460',
+                        weight: 2,
+                        opacity: 1,
+                        fillOpacity: 0.6
+                    });
+                },
+                onEachFeature: function(feature, layer) {
+                    if (feature.properties) {
+                        var popupContent = '<div style="max-width: 250px;">';
+                        for (var key in feature.properties) {
+                            if (!key.startsWith('_') && key !== 'geom' && feature.properties[key] !== null) {
+                                popupContent += '<strong>' + key.replace(/_/g, ' ') + ':</strong> ' +
+                                    feature.properties[key] + '<br>';
+                            }
+                        }
+                        popupContent += '</div>';
+                        layer.bindPopup(popupContent);
+                    }
+                }
+            }).addTo(map);
+
+            // Fit bounds to data
+            map.fitBounds(geoLayer.getBounds(), { padding: [20, 20] });
+        }
+        {% endif %}
+    </script>
+</body>
+</html>

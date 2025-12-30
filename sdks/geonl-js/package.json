@@ -1,0 +1,59 @@
+{
+  "name": "@geonl/sdk",
+  "version": "0.1.0",
+  "description": "JavaScript/TypeScript SDK for GeoNL - Natural Language GIS Queries",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "gis",
+    "geospatial",
+    "natural-language",
+    "api",
+    "sdk",
+    "postgis",
+    "mapping",
+    "typescript"
+  ],
+  "author": "GeoNL Team <support@geonl.io>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/geonl/geonl-js"
+  },
+  "homepage": "https://geonl.io",
+  "bugs": {
+    "url": "https://github.com/geonl/geonl-js/issues"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^20.10.0",
+    "eslint": "^8.55.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

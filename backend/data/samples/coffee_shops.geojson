@@ -1,0 +1,155 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Central Perk Coffee",
+        "address": "123 Main St",
+        "city": "New York",
+        "rating": 4.5,
+        "has_wifi": true,
+        "seats": 45
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9857, 40.7484]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Brooklyn Roasters",
+        "address": "456 Bedford Ave",
+        "city": "Brooklyn",
+        "rating": 4.8,
+        "has_wifi": true,
+        "seats": 30
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9654, 40.7143]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Queens Cafe",
+        "address": "789 Queens Blvd",
+        "city": "Queens",
+        "rating": 4.2,
+        "has_wifi": false,
+        "seats": 25
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.8448, 40.7282]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Harlem Brews",
+        "address": "321 Lenox Ave",
+        "city": "New York",
+        "rating": 4.6,
+        "has_wifi": true,
+        "seats": 35
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9407, 40.8116]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "SoHo Espresso",
+        "address": "555 Broadway",
+        "city": "New York",
+        "rating": 4.3,
+        "has_wifi": true,
+        "seats": 20
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9969, 40.7234]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Chelsea Coffee Co",
+        "address": "200 W 23rd St",
+        "city": "New York",
+        "rating": 4.7,
+        "has_wifi": true,
+        "seats": 40
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9942, 40.7448]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "East Village Beans",
+        "address": "88 E 7th St",
+        "city": "New York",
+        "rating": 4.4,
+        "has_wifi": true,
+        "seats": 15
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9845, 40.7267]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tribeca Grind",
+        "address": "100 Warren St",
+        "city": "New York",
+        "rating": 4.9,
+        "has_wifi": true,
+        "seats": 50
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-74.0094, 40.7153]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Upper West Roast",
+        "address": "400 Amsterdam Ave",
+        "city": "New York",
+        "rating": 4.1,
+        "has_wifi": false,
+        "seats": 28
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9765, 40.7831]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Financial District Java",
+        "address": "50 Wall St",
+        "city": "New York",
+        "rating": 4.0,
+        "has_wifi": true,
+        "seats": 60
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-74.0071, 40.7074]
+      }
+    }
+  ]
+}

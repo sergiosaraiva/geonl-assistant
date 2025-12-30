@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: white;
+        }
+
+        /* Page Setup for PDF */
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        @media print {
+            body {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 24pt;
+            font-weight: 700;
+            color: #0f3460;
+            margin-bottom: 0.5em;
+            border-bottom: 3px solid #16537e;
+            padding-bottom: 0.3em;
+        }
+
+        h2 {
+            font-size: 16pt;
+            font-weight: 600;
+            color: #16537e;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+
+        h3 {
+            font-size: 13pt;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-top: 1em;
+            margin-bottom: 0.3em;
+        }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2em;
+            padding-bottom: 1em;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header-title {
+            flex: 1;
+        }
+
+        .header-meta {
+            text-align: right;
+            font-size: 10pt;
+            color: #666;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 2em;
+            page-break-inside: avoid;
+        }
+
+        .section-content {
+            background: #f8f9fa;
+            padding: 1em;
+            border-radius: 4px;
+            border-left: 4px solid #16537e;
+        }
+
+        /* Key Metrics */
+        .metrics-grid {
+            display: flex;
+            gap: 1em;
+            flex-wrap: wrap;
+            margin: 1em 0;
+        }
+
+        .metric-card {
+            flex: 1;
+            min-width: 120px;
+            background: #0f3460;
+            color: white;
+            padding: 1em;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 24pt;
+            font-weight: 700;
+        }
+
+        .metric-label {
+            font-size: 9pt;
+            opacity: 0.9;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-left: 1.5em;
+            margin-bottom: 1em;
+        }
+
+        li {
+            margin-bottom: 0.5em;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1em 0;
+            font-size: 10pt;
+        }
+
+        th, td {
+            padding: 0.5em;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #0f3460;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        /* Recommendations */
+        .recommendation {
+            background: #f0f7ff;
+            padding: 1em;
+            border-radius: 4px;
+            margin-bottom: 1em;
+            border-left: 4px solid #16537e;
+        }
+
+        .recommendation-title {
+            font-weight: 600;
+            color: #0f3460;
+            margin-bottom: 0.5em;
+        }
+
+        .priority-high {
+            border-left-color: #dc3545;
+        }
+
+        .priority-medium {
+            border-left-color: #ffc107;
+        }
+
+        .priority-low {
+            border-left-color: #28a745;
+        }
+
+        /* Map Placeholder */
+        .map-container {
+            background: #e9ecef;
+            border: 2px dashed #adb5bd;
+            padding: 2em;
+            text-align: center;
+            color: #6c757d;
+            margin: 1em 0;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 3em;
+            padding-top: 1em;
+            border-top: 1px solid #e0e0e0;
+            font-size: 9pt;
+            color: #666;
+            text-align: center;
+        }
+
+        /* Findings */
+        .finding {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 1em;
+            margin-bottom: 1em;
+            border-radius: 4px;
+        }
+
+        .finding-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #16537e;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            margin-right: 0.5em;
+            font-size: 12px;
+        }
+
+        /* Utility Classes */
+        .text-muted {
+            color: #6c757d;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-1 {
+            margin-bottom: 0.5em;
+        }
+
+        .mb-2 {
+            margin-bottom: 1em;
+        }
+
+        .page-break {
+            page-break-after: always;
+        }
+    </style>
+</head>
+<body>
+    {% block content %}
+    <div class="header">
+        <div class="header-title">
+            <h1>{{ title }}</h1>
+        </div>
+        <div class="header-meta">
+            <div>Generated: {{ generated_at }}</div>
+            <div>Features: {{ feature_count | format_number }}</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <p>Report content goes here.</p>
+    </div>
+
+    <div class="footer">
+        <p>Generated by GeoNL Assistant | {{ generated_at }}</p>
+    </div>
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+store_id,name,category,address,city,state,latitude,longitude,revenue_2024,employees,opened_date
+S001,Downtown Electronics,Electronics,100 Broadway,New York,NY,40.7128,-74.0060,1250000.50,25,2018-03-15
+S002,Midtown Fashion,Clothing,350 5th Ave,New York,NY,40.7484,-73.9857,890000.00,18,2019-07-22
+S003,Brooklyn Home Goods,Home & Garden,200 Atlantic Ave,Brooklyn,NY,40.6892,-73.9857,675000.25,12,2020-01-10
+S004,Queens Auto Parts,Automotive,45-10 Northern Blvd,Queens,NY,40.7549,-73.9032,520000.00,8,2017-11-05
+S005,Bronx Sports Outlet,Sports,2500 Grand Concourse,Bronx,NY,40.8561,-73.9097,445000.75,15,2021-04-18
+S006,Staten Island Furniture,Furniture,2655 Richmond Ave,Staten Island,NY,40.5795,-74.1502,780000.00,20,2016-09-01
+S007,Harlem Beauty Supply,Beauty,125 W 125th St,New York,NY,40.8089,-73.9482,325000.50,6,2022-02-28
+S008,Chelsea Pet Store,Pets,175 8th Ave,New York,NY,40.7411,-74.0018,410000.00,10,2019-12-12
+S009,SoHo Art Supplies,Art & Crafts,500 Broadway,New York,NY,40.7224,-73.9988,295000.25,5,2023-06-01
+S010,Upper East Books,Books,1200 Madison Ave,New York,NY,40.7831,-73.9597,380000.00,8,2015-08-20
+S011,West Village Toys,Toys,100 7th Ave S,New York,NY,40.7336,-74.0027,455000.50,11,2020-11-15
+S012,LIC Tech Hub,Electronics,47-10 Vernon Blvd,Long Island City,NY,40.7444,-73.9545,920000.00,22,2018-05-30
+S013,Williamsburg Vintage,Clothing,178 Bedford Ave,Brooklyn,NY,40.7142,-73.9614,560000.75,14,2017-03-08
+S014,Astoria Kitchen,Home & Garden,31-05 Steinway St,Astoria,NY,40.7592,-73.9186,485000.00,9,2021-09-25
+S015,Park Slope Organics,Food & Grocery,350 7th Ave,Brooklyn,NY,40.6681,-73.9822,625000.25,16,2019-04-14

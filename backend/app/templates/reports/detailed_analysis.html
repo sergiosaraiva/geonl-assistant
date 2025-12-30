@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <div class="header-title">
+        <h1>{{ title }}</h1>
+        <p class="text-muted">Detailed Analysis Report</p>
+    </div>
+    <div class="header-meta">
+        <div>Generated: {{ generated_at }}</div>
+        <div>Features Analyzed: {{ feature_count | format_number }}</div>
+    </div>
+</div>
+
+<!-- Table of Contents -->
+<div class="section">
+    <h2>Contents</h2>
+    <ol>
+        <li>Executive Summary</li>
+        <li>Methodology</li>
+        <li>Data Description</li>
+        <li>Findings</li>
+        <li>Analysis</li>
+        <li>Limitations</li>
+        <li>Conclusions</li>
+        <li>Recommendations</li>
+        {% if data_table %}<li>Data Appendix</li>{% endif %}
+    </ol>
+</div>
+
+<div class="page-break"></div>
+
+<!-- Executive Summary -->
+<div class="section">
+    <h2>1. Executive Summary</h2>
+    <div class="section-content">
+        {% if content.findings and content.findings.primary %}
+            {{ content.findings.primary | markdown | safe }}
+        {% else %}
+            <p>Analysis of {{ feature_count | format_number }} geographic features.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Methodology -->
+<div class="section">
+    <h2>2. Methodology</h2>
+    {{ content.methodology | markdown | safe }}
+</div>
+
+<!-- Data Description -->
+<div class="section">
+    <h2>3. Data Description</h2>
+    {% if content.data_description %}
+        {{ content.data_description | markdown | safe }}
+    {% else %}
+        <p>This analysis examines {{ feature_count | format_number }} geographic features.</p>
+    {% endif %}
+</div>
+
+<!-- Geographic Distribution Map -->
+{% if has_map %}
+<div class="section">
+    <h3>Geographic Distribution</h3>
+    <div class="map-container">
+        <div>
+            <p style="font-size: 14pt; margin-bottom: 0.5em;">📍 Map Visualization</p>
+            <p>{{ feature_count | format_number }} features displayed</p>
+            <p class="text-muted">Interactive map available in web report</p>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="page-break"></div>
+
+<!-- Findings -->
+<div class="section">
+    <h2>4. Findings</h2>
+
+    {% if content.findings %}
+        {% if content.findings.primary %}
+        <h3>Primary Findings</h3>
+        {{ content.findings.primary | markdown | safe }}
+        {% endif %}
+
+        {% if content.findings.spatial_patterns %}
+        <h3>Spatial Patterns</h3>
+        {{ content.findings.spatial_patterns | markdown | safe }}
+        {% endif %}
+
+        {% if content.findings.statistical %}
+        <h3>Statistical Analysis</h3>
+        {{ content.findings.statistical | markdown | safe }}
+        {% endif %}
+    {% else %}
+        <p>See analysis section for detailed findings.</p>
+    {% endif %}
+</div>
+
+<!-- Analysis -->
+<div class="section">
+    <h2>5. Analysis</h2>
+    {{ content.analysis | markdown | safe }}
+</div>
+
+<!-- Limitations -->
+<div class="section">
+    <h2>6. Limitations</h2>
+    {% if content.limitations %}
+        {{ content.limitations | markdown | safe }}
+    {% else %}
+        <p>Results are based on available data and may not capture all relevant factors.</p>
+    {% endif %}
+</div>
+
+<div class="page-break"></div>
+
+<!-- Conclusions -->
+<div class="section">
+    <h2>7. Conclusions</h2>
+    {{ content.conclusions | markdown | safe }}
+</div>
+
+<!-- Recommendations -->
+<div class="section">
+    <h2>8. Recommendations</h2>
+    {% if content.recommendations is iterable and content.recommendations is not string %}
+        {% for rec in content.recommendations %}
+            {% if rec is mapping %}
+            <div class="recommendation priority-{{ rec.priority | default('medium') }}">
+                <div class="recommendation-title">
+                    {% if rec.priority %}
+                    <span style="text-transform: uppercase; font-size: 9pt; color:
+                        {% if rec.priority == 'high' %}#dc3545{% elif rec.priority == 'low' %}#28a745{% else %}#ffc107{% endif %};">
+                        [{{ rec.priority }}]
+                    </span>
+                    {% endif %}
+                    {{ rec.title }}
+                </div>
+                <p>{{ rec.description }}</p>
+                {% if rec.rationale %}
+                <p class="text-muted"><strong>Rationale:</strong> {{ rec.rationale }}</p>
+                {% endif %}
+                {% if rec.next_steps %}
+                <p><strong>Next Steps:</strong></p>
+                <ul>
+                {% for step in rec.next_steps %}
+                    <li>{{ step }}</li>
+                {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% else %}
+            <div class="recommendation">
+                <p>{{ rec }}</p>
+            </div>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        {{ content.recommendations | markdown | safe }}
+    {% endif %}
+</div>
+
+<!-- Data Appendix -->
+{% if data_table and data_table | length > 0 %}
+<div class="page-break"></div>
+<div class="section">
+    <h2>9. Data Appendix</h2>
+    <p class="text-muted">First {{ data_table | length }} records shown.</p>
+
+    <table>
+        <thead>
+            <tr>
+                {% for key in data_table[0].keys() %}
+                <th>{{ key | replace('_', ' ') | title }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data_table %}
+            <tr>
+                {% for value in row.values() %}
+                <td>{{ value }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+<!-- Footer -->
+<div class="footer">
+    <p>This report was generated by GeoNL Assistant on {{ generated_at }}.</p>
+    <p>Data accuracy depends on source quality. Always verify critical findings before making decisions.</p>
+</div>
+{% endblock %}
